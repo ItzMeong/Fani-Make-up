@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fani Makeup Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8ddd4 100%);
+        }
+        
+        .brown-gradient {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+        }
+        
+        .cream-gradient {
+            background: linear-gradient(135deg, #faf6f0 0%, #f0e6d6 100%);
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .nav-link.active {
+            background-color: #92400e;
+            color: white;
+        }
+        
+        .page-transition {
+            animation: pageSlideIn 0.5s ease-out;
+        }
+        
+        @keyframes pageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-amber-900">💄 Fani Makeup</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <button onclick="showPage('home')" class="nav-link text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium smooth-transition active">Beranda</button>
+                        <button onclick="showPage('services')" class="nav-link text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium smooth-transition">Layanan</button>
+                        <button onclick="showPage('booking')" class="nav-link text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium smooth-transition">Pemesanan</button>
+                        <button onclick="showPage('contact')" class="nav-link text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-sm font-medium smooth-transition">Kontak</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-amber-900 hover:text-amber-700 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="showPage('home')" class="nav-link block text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-base font-medium w-full text-left active">Beranda</button>
+                <button onclick="showPage('services')" class="nav-link block text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-base font-medium w-full text-left">Layanan</button>
+                <button onclick="showPage('booking')" class="nav-link block text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-base font-medium w-full text-left">Pemesanan</button>
+                <button onclick="showPage('contact')" class="nav-link block text-amber-900 hover:text-amber-700 px-3 py-2 rounded-md text-base font-medium w-full text-left">Kontak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="min-h-screen gradient-bg flex items-center justify-center pt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-amber-900 mb-6 leading-tight">
+                            Wujudkan Kecantikan 
+                            <span class="text-amber-700">Impian Anda</span>
+                        </h1>
+                        <p class="text-xl text-amber-800 mb-8 leading-relaxed">
+                            Layanan makeup profesional untuk berbagai acara spesial Anda. 
+                            Dari makeup natural hingga glamour, kami siap mewujudkan penampilan terbaik Anda.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="showPage('booking')" class="brown-gradient text-white px-8 py-4 rounded-full font-semibold text-lg hover-lift smooth-transition shadow-lg">
+                                Pesan Sekarang
+                            </button>
+                            <button onclick="showPage('services')" class="border-2 border-amber-900 text-amber-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-amber-900 hover:text-white smooth-transition">
+                                Lihat Layanan
+                            </button>
+                        </div>
+                    </div>
+                    <div class="fade-in floating-animation">
+                        <div class="relative">
+                            <div class="w-96 h-96 mx-auto bg-gradient-to-br from-amber-200 to-amber-300 rounded-full flex items-center justify-center shadow-2xl">
+                                <div class="text-8xl">💄</div>
+                            </div>
+                            <div class="absolute -top-4 -right-4 w-20 h-20 bg-amber-400 rounded-full flex items-center justify-center text-2xl shadow-lg">
+                                ✨
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center text-xl shadow-lg">
+                                💋
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-20 cream-gradient">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <div class="relative">
+                            <div class="w-full h-96 bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl flex items-center justify-center shadow-xl">
+                                <div class="text-center">
+                                    <img src="fani.jpg" alt="Fani Makeup Studio" class="w-80 h-80 object-cover rounded-full border-8 border-white shadow-lg">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fade-in">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-amber-900 mb-6">Tentang Fani Makeup Studio</h2>
+                        <p class="text-lg text-amber-800 mb-6 leading-relaxed">
+                            Dengan pengalaman lebih dari 5 tahun di industri kecantikan, Fani Makeup Studio telah melayani ribuan klien untuk berbagai acara spesial mereka.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 brown-gradient rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-amber-800">Makeup Artist bersertifikat internasional</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 brown-gradient rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-amber-800">Menggunakan produk premium dan berkualitas</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 brown-gradient rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-amber-800">Layanan on-location dan di studio</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 brown-gradient rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-amber-800">Konsultasi gratis untuk setiap klien</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-amber-900 mb-6">Testimoni Klien</h2>
+                    <p class="text-xl text-amber-800">Kepuasan klien adalah prioritas utama kami</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="service-card rounded-2xl p-8 shadow-xl fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-amber-200 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                                👩
+                            </div>
+                            <h4 class="font-bold text-amber-900">Sarah Putri</h4>
+                            <p class="text-amber-700 text-sm">Wedding Client</p>
+                        </div>
+                        <p class="text-amber-800 text-center italic">
+                            "Makeup wedding saya sangat sempurna! Tahan seharian dan terlihat natural di foto. Terima kasih Fani Makeup!"
+                        </p>
+                        <div class="text-center mt-4 text-amber-500">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-8 shadow-xl fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-amber-200 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                                👩‍🦱
+                            </div>
+                            <h4 class="font-bold text-amber-900">Maya Sari</h4>
+                            <p class="text-amber-700 text-sm">Party Client</p>
+                        </div>
+                        <p class="text-amber-800 text-center italic">
+                            "Pelayanan yang sangat profesional dan hasil makeup yang memukau. Pasti akan kembali lagi!"
+                        </p>
+                        <div class="text-center mt-4 text-amber-500">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-8 shadow-xl fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-amber-200 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                                👩‍💼
+                            </div>
+                            <h4 class="font-bold text-amber-900">Rina Dewi</h4>
+                            <p class="text-amber-700 text-sm">Graduation Client</p>
+                        </div>
+                        <p class="text-amber-800 text-center italic">
+                            "Makeup wisuda yang elegan dan sesuai dengan keinginan. Hasilnya sangat memuaskan!"
+                        </p>
+                        <div class="text-center mt-4 text-amber-500">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="py-20 cream-gradient pt-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-amber-900 mb-6">Layanan Makeup Kami</h2>
+                    <p class="text-xl text-amber-800 max-w-3xl mx-auto">
+                        Pilih layanan makeup yang sesuai dengan kebutuhan dan acara spesial Anda
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Wedding Makeup -->
+                    <div class="service-card rounded-2xl p-8 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 brown-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white">
+                                👰
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Wedding Makeup</h3>
+                            <p class="text-amber-700">Makeup pernikahan yang tahan lama dan fotogenik</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Konsultasi makeup
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Trial makeup
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Makeup hari H
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Touch up
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-900 mb-4">Rp 1.500.000</div>
+                            <button onclick="selectService('Wedding Makeup')" class="w-full brown-gradient text-white py-3 rounded-full font-semibold hover-lift smooth-transition">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Party Makeup -->
+                    <div class="service-card rounded-2xl p-8 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 brown-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white">
+                                🎉
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Party Makeup</h3>
+                            <p class="text-amber-700">Makeup glamour untuk acara pesta dan event</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Makeup glamour
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Eyelash extension
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Contouring
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Setting spray
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-900 mb-4">Rp 800.000</div>
+                            <button onclick="selectService('Party Makeup')" class="w-full brown-gradient text-white py-3 rounded-full font-semibold hover-lift smooth-transition">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Natural Makeup -->
+                    <div class="service-card rounded-2xl p-8 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 brown-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white">
+                                🌸
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Natural Makeup</h3>
+                            <p class="text-amber-700">Makeup natural untuk sehari-hari dan acara casual</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Base makeup
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Natural eyeshadow
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Lip tint
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Blush on
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-900 mb-4">Rp 500.000</div>
+                            <button onclick="selectService('Natural Makeup')" class="w-full brown-gradient text-white py-3 rounded-full font-semibold hover-lift smooth-transition">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Graduation Makeup -->
+                    <div class="service-card rounded-2xl p-8 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 brown-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white">
+                                🎓
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Graduation Makeup</h3>
+                            <p class="text-amber-700">Makeup wisuda yang elegan dan fotogenik</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Makeup semi formal
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Long lasting
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Photo ready
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Touch up kit
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-900 mb-4">Rp 600.000</div>
+                            <button onclick="selectService('Graduation Makeup')" class="w-full brown-gradient text-white py-3 rounded-full font-semibold hover-lift smooth-transition">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Photoshoot Makeup -->
+                    <div class="service-card rounded-2xl p-8 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 brown-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white">
+                                📸
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Photoshoot Makeup</h3>
+                            <p class="text-amber-700">Makeup khusus untuk sesi foto profesional</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                HD makeup
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Dramatic look
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Multiple looks
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Retouching tips
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-900 mb-4">Rp 900.000</div>
+                            <button onclick="selectService('Photoshoot Makeup')" class="w-full brown-gradient text-white py-3 rounded-full font-semibold hover-lift smooth-transition">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Prewedding Makeup -->
+                    <div class="service-card rounded-2xl p-8 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 brown-gradient rounded-full flex items-center justify-center mx-auto mb-4 text-3xl text-white">
+                                💕
+                            </div>
+                            <h3 class="text-2xl font-bold text-amber-900 mb-2">Prewedding Makeup</h3>
+                            <p class="text-amber-700">Makeup romantis untuk sesi foto prewedding</p>
+                        </div>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Romantic look
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Outdoor ready
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                2 outfit changes
+                            </li>
+                            <li class="flex items-center text-amber-800">
+                                <span class="text-green-600 mr-2">✓</span>
+                                Touch up service
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-900 mb-4">Rp 1.200.000</div>
+                            <button onclick="selectService('Prewedding Makeup')" class="w-full brown-gradient text-white py-3 rounded-full font-semibold hover-lift smooth-transition">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="py-20 gradient-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-amber-900 mb-6">Portfolio Kami</h2>
+                    <p class="text-xl text-amber-800">Lihat hasil karya makeup terbaik kami</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="service-card rounded-2xl p-4 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="w-full h-48 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl flex items-center justify-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1684868265714-fd2300637c23?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YnJpZGFsJTIwbWFrZXVwfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=3000"
+                                    alt="Wedding Look" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <h4 class="font-bold text-amber-900 text-center">Wedding Look</h4>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-4 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="w-full h-48 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl flex items-center justify-center mb-4">
+                            <img src="https://www.lasvegaswedding-makeup.com/wp-content/uploads/2020/02/2020-cover.jpg"
+                                    alt="Party Glam" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <h4 class="font-bold text-amber-900 text-center">Party Glam</h4>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-4 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="w-full h-48 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl flex items-center justify-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1526045478516-99145907023c"
+                                    alt="Natural Beauty" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <h4 class="font-bold text-amber-900 text-center">Natural Beauty</h4>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-4 shadow-xl hover-lift smooth-transition fade-in">
+                        <div class="w-full h-48 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl flex items-center justify-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e"
+                                    alt="Photoshoot" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <h4 class="font-bold text-amber-900 text-center">Photoshoot</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BOOKING PAGE -->
+    <div id="booking" class="page">
+        <section class="py-20 gradient-bg pt-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-amber-900 mb-6">Pesan Layanan Kami</h2>
+                    <p class="text-xl text-amber-800">
+                        Isi form di bawah ini untuk memesan layanan makeup sesuai kebutuhan Anda
+                    </p>
+                </div>
+                
+                <div class="service-card rounded-2xl p-8 shadow-2xl fade-in">
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="fullName" class="block text-sm font-semibold text-amber-900 mb-2">Nama Lengkap *</label>
+                                <input type="text" id="fullName" name="fullName" required 
+                                       class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition"
+                                       placeholder="Masukkan nama lengkap Anda">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-amber-900 mb-2">Nomor WhatsApp *</label>
+                                <input type="tel" id="phone" name="phone" required 
+                                       class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition"
+                                       placeholder="08xxxxxxxxxx">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-amber-900 mb-2">Email</label>
+                            <input type="email" id="email" name="email" 
+                                   class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition"
+                                   placeholder="email@example.com">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="serviceType" class="block text-sm font-semibold text-amber-900 mb-2">Jenis Layanan *</label>
+                                <select id="serviceType" name="serviceType" required 
+                                        class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition">
+                                    <option value="">Pilih jenis layanan</option>
+                                    <option value="Wedding Makeup">Wedding Makeup - Rp 1.500.000</option>
+                                    <option value="Party Makeup">Party Makeup - Rp 800.000</option>
+                                    <option value="Natural Makeup">Natural Makeup - Rp 500.000</option>
+                                    <option value="Graduation Makeup">Graduation Makeup - Rp 600.000</option>
+                                    <option value="Photoshoot Makeup">Photoshoot Makeup - Rp 900.000</option>
+                                    <option value="Prewedding Makeup">Prewedding Makeup - Rp 1.200.000</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="eventDate" class="block text-sm font-semibold text-amber-900 mb-2">Tanggal Acara *</label>
+                                <input type="date" id="eventDate" name="eventDate" required 
+                                       class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="eventTime" class="block text-sm font-semibold text-amber-900 mb-2">Waktu Mulai *</label>
+                                <input type="time" id="eventTime" name="eventTime" required 
+                                       class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition">
+                            </div>
+                            
+                            <div>
+                                <label for="location" class="block text-sm font-semibold text-amber-900 mb-2">Lokasi Acara *</label>
+                                <input type="text" id="location" name="location" required 
+                                       class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition"
+                                       placeholder="Alamat lengkap lokasi">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="additionalServices" class="block text-sm font-semibold text-amber-900 mb-2">Layanan Tambahan</label>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="additionalServices" value="Hair Styling" class="mr-2 text-amber-600">
+                                    <span class="text-sm text-amber-800">Hair Styling (+200k)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="additionalServices" value="Eyelash Extension" class="mr-2 text-amber-600">
+                                    <span class="text-sm text-amber-800">Eyelash Extension (+150k)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="additionalServices" value="Nail Art" class="mr-2 text-amber-600">
+                                    <span class="text-sm text-amber-800">Nail Art (+100k)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="additionalServices" value="Face Mask" class="mr-2 text-amber-600">
+                                    <span class="text-sm text-amber-800">Face Mask (+75k)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="additionalServices" value="Touch Up Kit" class="mr-2 text-amber-600">
+                                    <span class="text-sm text-amber-800">Touch Up Kit (+50k)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="additionalServices" value="Photography" class="mr-2 text-amber-600">
+                                    <span class="text-sm text-amber-800">Photography (+500k)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="specialRequests" class="block text-sm font-semibold text-amber-900 mb-2">Permintaan Khusus</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="4" 
+                                      class="w-full px-4 py-3 border border-amber-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent smooth-transition"
+                                      placeholder="Ceritakan detail makeup yang Anda inginkan, referensi, atau permintaan khusus lainnya..."></textarea>
+                        </div>
+                        
+                        <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
+                            <h4 class="font-semibold text-amber-900 mb-3">Ringkasan Pemesanan:</h4>
+                            <div id="orderSummary" class="space-y-2 text-amber-800">
+                                <div>Layanan: <span id="selectedService">Belum dipilih</span></div>
+                                <div>Tanggal: <span id="selectedDate">Belum dipilih</span></div>
+                                <div>Waktu: <span id="selectedTime">Belum dipilih</span></div>
+                                <div>Lokasi: <span id="selectedLocation">Belum dipilih</span></div>
+                                <div class="font-semibold text-lg border-t border-amber-200 pt-2 mt-3">
+                                    Total Estimasi: <span id="totalPrice">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="brown-gradient text-white px-12 py-4 rounded-full font-semibold text-lg hover-lift smooth-transition shadow-lg">
+                                Kirim Pemesanan
+                            </button>
+                            <p class="text-sm text-amber-700 mt-4">
+                                * Setelah mengirim form, kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="py-20 brown-gradient text-white pt-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6">Hubungi Kami</h2>
+                    <p class="text-xl text-amber-100 max-w-3xl mx-auto">
+                        Punya pertanyaan atau ingin konsultasi? Jangan ragu untuk menghubungi kami
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold mb-8">Informasi Kontak</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-amber-900 text-xl">📱</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">WhatsApp</h4>
+                                    <p class="text-amber-100">+62 812-4183-3386</p>
+                                    <p class="text-sm text-amber-200">Tersedia 24/7 untuk konsultasi</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-amber-900 text-xl">📧</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">Email</h4>
+                                    <p class="text-amber-100">fanimakeup@gmail.com</p>
+                                    <p class="text-sm text-amber-200">Respon dalam 24 jam</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-amber-900 text-xl">📍</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">Alamat Studio</h4>
+                                    <p class="text-amber-100">Jl. Landak Baru</p>
+                                    <p class="text-amber-100">Makassar, 40112</p>
+                                    <p class="text-sm text-amber-200">Buka Senin - Minggu, 09:00 - 21:00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-amber-900 text-xl">📷</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">Instagram</h4>
+                                    <p class="text-amber-100">@fanimakeupstudio</p>
+                                    <p class="text-sm text-amber-200">Lihat portfolio terbaru kami</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-lg mb-4">Ikuti Kami</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center text-amber-900 hover:bg-amber-300 smooth-transition">
+                                    📘
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center text-amber-900 hover:bg-amber-300 smooth-transition">
+                                    📷
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center text-amber-900 hover:bg-amber-300 smooth-transition">
+                                    🐦
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center text-amber-900 hover:bg-amber-300 smooth-transition">
+                                    💬
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-6">Kirim Pesan Cepat</h3>
+                            <form id="contactForm" class="space-y-4">
+                                <div>
+                                    <input type="text" placeholder="Nama Anda" required
+                                           class="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-amber-200 focus:ring-2 focus:ring-amber-300 focus:border-transparent smooth-transition">
+                                </div>
+                                <div>
+                                    <input type="tel" placeholder="Nomor WhatsApp" required
+                                           class="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-amber-200 focus:ring-2 focus:ring-amber-300 focus:border-transparent smooth-transition">
+                                </div>
+                                <div>
+                                    <textarea rows="4" placeholder="Pesan Anda..." required
+                                              class="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-amber-200 focus:ring-2 focus:ring-amber-300 focus:border-transparent smooth-transition resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-amber-200 text-amber-900 py-3 rounded-lg font-semibold hover:bg-amber-300 smooth-transition">
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 cream-gradient">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="text-4xl font-bold text-amber-900 mb-6">Pertanyaan yang Sering Diajukan</h2>
+                    <p class="text-xl text-amber-800">Temukan jawaban untuk pertanyaan umum tentang layanan kami</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="service-card rounded-2xl p-6 shadow-lg fade-in">
+                        <h4 class="font-bold text-amber-900 mb-3">Berapa lama durasi makeup?</h4>
+                        <p class="text-amber-800">Durasi makeup bervariasi tergantung jenis layanan. Wedding makeup membutuhkan 2-3 jam, party makeup 1.5-2 jam, dan natural makeup 1-1.5 jam.</p>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-6 shadow-lg fade-in">
+                        <h4 class="font-bold text-amber-900 mb-3">Apakah ada trial makeup?</h4>
+                        <p class="text-amber-800">Ya, kami menyediakan trial makeup khususnya untuk wedding dan event besar. Trial makeup dapat dijadwalkan 1-2 minggu sebelum acara.</p>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-6 shadow-lg fade-in">
+                        <h4 class="font-bold text-amber-900 mb-3">Bagaimana sistem pembayaran?</h4>
+                        <p class="text-amber-800">Pembayaran dapat dilakukan dengan DP 50% saat konfirmasi booking dan pelunasan pada hari H. Kami menerima transfer bank, e-wallet, dan cash.</p>
+                    </div>
+                    
+                    <div class="service-card rounded-2xl p-6 shadow-lg fade-in">
+                        <h4 class="font-bold text-amber-900 mb-3">Apakah melayani makeup di luar kota?</h4>
+                        <p class="text-amber-800">Ya, kami melayani makeup di luar kota dengan tambahan biaya transportasi dan akomodasi sesuai dengan jarak dan durasi acara.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-amber-900 text-amber-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">💄 Fani Makeup Studio</h3>
+                    <p class="text-amber-200 mb-4">
+                        Mewujudkan kecantikan impian Anda dengan layanan makeup profesional dan berkualitas tinggi.
+                    </p>
+                    <p class="text-sm text-amber-300">
+                        © 2024 Fani Makeup Studio. All rights reserved.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2 text-amber-200">
+                        <li>Wedding Makeup</li>
+                        <li>Party Makeup</li>
+                        <li>Natural Makeup</li>
+                        <li>Graduation Makeup</li>
+                        <li>Photoshoot Makeup</li>
+                        <li>Prewedding Makeup</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Jam Operasional</h4>
+                    <div class="space-y-2 text-amber-200">
+                        <div class="flex justify-between">
+                            <span>Senin - Jumat</span>
+                            <span>09:00 - 21:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sabtu - Minggu</span>
+                            <span>08:00 - 22:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Hari Libur</span>
+                            <span>By Appointment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation system
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+            targetPage.classList.add('page-transition');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to current nav links
+            document.querySelectorAll(`[onclick="showPage('${pageId}')"]`).forEach(link => {
+                link.classList.add('active');
+            });
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Re-trigger fade-in animations for the new page
+            setTimeout(() => {
+                const fadeElements = targetPage.querySelectorAll('.fade-in');
+                fadeElements.forEach(el => {
+                    el.classList.remove('visible');
+                    setTimeout(() => el.classList.add('visible'), 100);
+                });
+            }, 100);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Service selection function
+        function selectService(serviceName) {
+            showPage('booking');
+            setTimeout(() => {
+                const serviceSelect = document.getElementById('serviceType');
+                const options = serviceSelect.options;
+                
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].value === serviceName) {
+                        serviceSelect.selectedIndex = i;
+                        updateOrderSummary();
+                        break;
+                    }
+                }
+            }, 500);
+        }
+
+        // Price mapping
+        const servicePrices = {
+            'Wedding Makeup': 1500000,
+            'Party Makeup': 800000,
+            'Natural Makeup': 500000,
+            'Graduation Makeup': 600000,
+            'Photoshoot Makeup': 900000,
+            'Prewedding Makeup': 1200000
+        };
+
+        const additionalServicePrices = {
+            'Hair Styling': 200000,
+            'Eyelash Extension': 150000,
+            'Nail Art': 100000,
+            'Face Mask': 75000,
+            'Touch Up Kit': 50000,
+            'Photography': 500000
+        };
+
+        // Update order summary
+        function updateOrderSummary() {
+            const serviceType = document.getElementById('serviceType').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const eventTime = document.getElementById('eventTime').value;
+            const location = document.getElementById('location').value;
+            const additionalServices = document.querySelectorAll('input[name="additionalServices"]:checked');
+            
+            document.getElementById('selectedService').textContent = serviceType || 'Belum dipilih';
+            document.getElementById('selectedDate').textContent = eventDate || 'Belum dipilih';
+            document.getElementById('selectedTime').textContent = eventTime || 'Belum dipilih';
+            document.getElementById('selectedLocation').textContent = location || 'Belum dipilih';
+            
+            // Calculate total price
+            let totalPrice = servicePrices[serviceType] || 0;
+            additionalServices.forEach(service => {
+                totalPrice += additionalServicePrices[service.value] || 0;
+            });
+            
+            document.getElementById('totalPrice').textContent = 'Rp ' + totalPrice.toLocaleString('id-ID');
+        }
+
+        // Add event listeners for form updates
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceTypeEl = document.getElementById('serviceType');
+            const eventDateEl = document.getElementById('eventDate');
+            const eventTimeEl = document.getElementById('eventTime');
+            const locationEl = document.getElementById('location');
+            
+            if (serviceTypeEl) serviceTypeEl.addEventListener('change', updateOrderSummary);
+            if (eventDateEl) eventDateEl.addEventListener('change', updateOrderSummary);
+            if (eventTimeEl) eventTimeEl.addEventListener('change', updateOrderSummary);
+            if (locationEl) locationEl.addEventListener('input', updateOrderSummary);
+            
+            document.querySelectorAll('input[name="additionalServices"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updateOrderSummary);
+            });
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            if (eventDateEl) eventDateEl.setAttribute('min', today);
+        });
+
+        // Form submission handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingForm = document.getElementById('bookingForm');
+            const contactForm = document.getElementById('contactForm');
+            
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const data = {};
+                    
+                    // Convert FormData to regular object
+                    for (let [key, value] of formData.entries()) {
+                        if (data[key]) {
+                            if (Array.isArray(data[key])) {
+                                data[key].push(value);
+                            } else {
+                                data[key] = [data[key], value];
+                            }
+                        } else {
+                            data[key] = value;
+                        }
+                    }
+                    
+                    // Show success message
+                    alert('Terima kasih! Pemesanan Anda telah diterima. Kami akan menghubungi Anda segera melalui WhatsApp untuk konfirmasi.');
+                    
+                    // Here you can add your custom JavaScript for WhatsApp API or other integrations
+                    console.log('Booking data:', data);
+                });
+            }
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    alert('Pesan Anda telah terkirim! Kami akan merespons dalam waktu 24 jam.');
+                    this.reset();
+                });
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize fade-in animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Show initial fade-in elements on home page
+            setTimeout(() => {
+                document.querySelectorAll('#home .fade-in').forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 200);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9853307577adef71',t:'MTc1ODg5NDE5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const bookingForm = document.getElementById('bookingForm');
+        const contactForm = document.getElementById('contactForm');
+
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const formData = new FormData(this);
+                const data = {};
+
+                for (let [key, value] of formData.entries()) {
+                    if (data[key]) {
+                        if (Array.isArray(data[key])) {
+                            data[key].push(value);
+                        } else {
+                            data[key] = [data[key], value];
+                        }
+                    } else {
+                        data[key] = value;
+                    }
+                }
+
+                // Kirim ke Google Apps Script
+                fetch("https://script.google.com/macros/s/AKfycbyMJQjY91dIMDs5mrBVFB4oKveN-NRvv1VLKcOx-4DqtlGwBiKXg2fXgf2J0KBfwLOg/exec", {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(() => {
+                    alert('✅ Terima kasih! Pemesanan Anda berhasil dikirim.');
+                    bookingForm.reset();
+                })
+                .catch(err => {
+                    console.error("Error:", err);
+                    alert('❌ Gagal mengirim data, coba lagi.');
+                });
+            });
+        }
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const formData = new FormData(this);
+                const data = {};
+                for (let [key, value] of formData.entries()) {
+                    data[key] = value;
+                }
+
+                fetch("https://script.google.com/macros/s/AKfycbyMJQjY91dIMDs5mrBVFB4oKveN-NRvv1VLKcOx-4DqtlGwBiKXg2fXgf2J0KBfwLOg/exec", {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(() => {
+                    alert('Pesan Anda telah terkirim!');
+                    contactForm.reset();
+                })
+                .catch(err => {
+                    console.error("Error:", err);
+                    alert('❌ Gagal mengirim pesan.');
+                });
+            });
+        }
+    });
+</script>
+</body>
+</html>
